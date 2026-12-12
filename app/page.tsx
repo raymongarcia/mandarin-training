@@ -5,6 +5,9 @@ import LessonPlayer from "./components/LessonPlayer";
 import CourseLessonPlayer from "./components/CourseLessonPlayer";
 import WordOfTheDay from "./components/WordOfTheDay";
 import AccountDialog from "./components/AccountDialog";
+import DailyPractice from "./components/practice/DailyPractice";
+import { localDateString } from "./lib/practice/session";
+import { usePracticeState } from "./lib/practice/usePracticeState";
 import {
   courseCatalogs,
   getCourseLessonCount,
@@ -165,6 +168,8 @@ export default function Home() {
     signInWithEmail,
     signOut,
   } = useLearningProgress();
+  const practice = usePracticeState(client, user);
+  const [practiceOpen, setPracticeOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Overview");
   const [activeLesson, setActiveLesson] = useState<string | null>(null);
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
@@ -369,6 +374,17 @@ export default function Home() {
     }));
   };
 
+  const openPractice = () => {
+    if (!practice.ready) {
+      setNotice("Loading your practice history. Please try again in a moment.");
+      return;
+    }
+    setActiveLesson(null);
+    setPracticeOpen(true);
+  };
+  const practiceDoneToday = practice.data.completedDates.includes(localDateString(Date.now()));
+  const practiceInProgress = practice.data.session?.plan.date === localDateString(Date.now());
+
   const goToCourse = () => {
     setActiveNav("My course");
     document.getElementById("curriculum-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -409,8 +425,7 @@ export default function Home() {
                 }
                 setActiveNav(item.name);
                 if (item.name === "Practice") {
-                  if (nextLessonId) setActiveLesson(nextLessonId);
-                  else setNotice("You’ve completed all currently available lessons.");
+                  openPractice();
                 } else if (item.name === "My progress") {
                   document.getElementById("progress")?.scrollIntoView({ behavior: "smooth" });
                 } else if (item.name === "Saved phrases") {
@@ -524,6 +539,21 @@ export default function Home() {
 
           <section className="dashboard-grid">
             <div className="primary-column">
+              <article className="practice-home-card">
+                <div className="practice-home-mark" aria-hidden="true">练</div>
+                <div className="practice-home-copy">
+                  <span className="eyebrow">DAILY SPEAKING PRACTICE</span>
+                  <h2>{practiceDoneToday ? "Today's practice is done" : practiceInProgress ? "Pick up where you left off" : "Today's practice"}</h2>
+                  <p>{practice.ready
+                    ? `${practice.dueCount} phrase${practice.dueCount === 1 ? "" : "s"} due · tones, review, new phrases, shadowing and speaking · ~25 min`
+                    : "Loading your practice history…"}</p>
+                  {practice.syncError && <p className="dashboard-error" role="alert">{practice.syncError}</p>}
+                </div>
+                <button className="primary-button" disabled={!practice.ready} onClick={openPractice}>
+                  {practiceDoneToday ? "Extra review" : practiceInProgress ? "Resume" : "Start practice"} <Icon name="arrow" size={17} />
+                </button>
+              </article>
+
               <article className="today-card">
                 <div className="today-topline"><span className="today-label"><span className="today-dot" /> YOUR STUDY PLAN</span><span className="duration-pill">{nextLesson ? `${nextLesson.id === FIRST_LESSON_ID ? "60 min" : pathInfo.duration} guided lesson` : "Guided lessons"}</span></div>
                 <div className="today-main">
@@ -630,6 +660,15 @@ export default function Home() {
         onComplete={() => completeLesson(activeCourseLesson.id)}
       />}
 
+      {practiceOpen && <DailyPractice
+        practice={practice}
+        onStudySeconds={recordStudySeconds}
+        onClose={() => {
+          setPracticeOpen(false);
+          setActiveNav("Overview");
+        }}
+      />}
+
       {accountDialogOpen && <AccountDialog
         client={client}
         user={user}
@@ -640,7 +679,7 @@ export default function Home() {
         onSignOut={signOut}
       />}
 
-      {notice && !activeLesson && <div className="toast" role="status"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice("")}><Icon name="close" size={16} /></button></div>}
+      {notice && !activeLesson && !practiceOpen && <div className="toast" role="status"><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice("")}><Icon name="close" size={16} /></button></div>}
     </main>
   );
 }
