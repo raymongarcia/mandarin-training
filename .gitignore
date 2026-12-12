@@ -11,3 +11,15 @@ AGENTS.md
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Obsidian: machine-specific workspace files
+.obsidian-vault/.obsidian/workspace.json
+.obsidian-vault/.obsidian/workspace-mobile.json
+.claude/settings.local.json
+
+# graphify: share the graph and report; keep caches and machine-specific state local
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/manifest.json
+graphify-out/cost.json
+graphify-out/.rebuild.lock

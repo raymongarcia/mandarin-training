@@ -45,6 +45,48 @@ export interface Database {
         };
         Relationships: [];
       };
+      practice_cards: {
+        Row: {
+          user_id: string;
+          card_id: string;
+          due_at: string;
+          interval_days: number;
+          ease: number;
+          reps: number;
+          lapses: number;
+          step: number;
+          last_rating: "again" | "hard" | "good" | "easy" | null;
+          last_reviewed_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          card_id: string;
+          due_at: string;
+          interval_days: number;
+          ease: number;
+          reps: number;
+          lapses: number;
+          step: number;
+          last_rating?: "again" | "hard" | "good" | "easy" | null;
+          last_reviewed_at?: string | null;
+          updated_at: string;
+        };
+        Update: {
+          user_id?: string;
+          card_id?: string;
+          due_at?: string;
+          interval_days?: number;
+          ease?: number;
+          reps?: number;
+          lapses?: number;
+          step?: number;
+          last_rating?: "again" | "hard" | "good" | "easy" | null;
+          last_reviewed_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
