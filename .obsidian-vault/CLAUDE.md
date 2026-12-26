@@ -12,7 +12,7 @@
 | Framework       | Next.js 16 (App Router, route handlers in `app/api/`) |
 | Database        | Supabase (Postgres + Auth magic links + RLS), `@supabase/supabase-js` |
 | Tests           | Vitest (`npm test`), unit tests beside the code in `app/lib/practice/*.test.ts` |
-| Package manager | npm (`package-lock.json`), Node 20.x (`.nvmrc`) |
+| Package manager | npm (`package-lock.json`), Node 24.x (`.nvmrc`; Vercel no longer builds with Node 20) |
 | Hosting         | Vercel |
 | Audio           | `/api/pronunciation` proxies Google Translate TTS (`zh-CN`) |
 
@@ -42,7 +42,7 @@ Last updated: 2026-12-26 (main course rebuilt on HSK Standard Course 1–3, not 
 
 ### Broken / Blocked
 
-- `npm run build` and `next dev` stop at the end with a Next.js message that the installed Next.js version has a known security vulnerability. Running the build a second time completes it, and `next start` then works. Decide whether to upgrade Next.js.
+- Vitest 3 has known vulnerabilities (development only). The fix is a breaking upgrade to Vitest 5.
 
 ### Not yet implemented or verified
 

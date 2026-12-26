@@ -41,7 +41,7 @@ Only the Supabase publishable key is used in the browser. Never add a Supabase s
 
 ## Run locally
 
-Requires Node.js 20.9 or later.
+Requires Node.js 24 (see `.nvmrc`).
 
 ```bash
 npm install
