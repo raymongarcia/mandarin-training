@@ -59,6 +59,21 @@ const vocabulary = [
     { character: "识", pinyin: "shi", sound: "shr", tone: "neutral, light" },
     { character: "您", pinyin: "nín", sound: "neen", tone: "2nd, rising" },
   ] },
+  { id: "word-everyone", hanzi: "你们好", meaning: "Hello, everyone", note: "们 (men) makes a pronoun plural: 你 is one person, 你们 is several.", syllables: [
+    { character: "你", pinyin: "nǐ", sound: "nee", tone: "3rd, low" },
+    { character: "们", pinyin: "men", sound: "mun", tone: "neutral, light" },
+    { character: "好", pinyin: "hǎo", sound: "how", tone: "3rd, low" },
+  ] },
+  { id: "word-sorry", hanzi: "对不起", meaning: "Sorry", note: "Use it to apologize. The middle syllable is light and quick.", syllables: [
+    { character: "对", pinyin: "duì", sound: "dway", tone: "4th, falling" },
+    { character: "不", pinyin: "bu", sound: "boo", tone: "neutral, light" },
+    { character: "起", pinyin: "qǐ", sound: "chee", tone: "3rd, low" },
+  ] },
+  { id: "word-ok", hanzi: "没关系", meaning: "That’s OK", note: "The usual answer to 对不起.", syllables: [
+    { character: "没", pinyin: "méi", sound: "may", tone: "2nd, rising" },
+    { character: "关", pinyin: "guān", sound: "gwahn", tone: "1st, high and level" },
+    { character: "系", pinyin: "xi", sound: "shee", tone: "neutral, light" },
+  ] },
 ];
 
 const dialogue = [
@@ -453,7 +468,7 @@ function LessonPlayer({
               {activeSection === 1 && (
                 <section aria-labelledby="lesson-title">
                   <h1 id="lesson-title">Useful words,<br /><span>right from hello.</span></h1>
-                  <p className="stage-intro">Meet someone new with these four building blocks. Each character has its pinyin and an approximate English sound below it; use the tone label as a guide. Click each speaker and repeat the Chinese aloud.</p>
+                  <p className="stage-intro">Meet someone new with these seven building blocks. Each character has its pinyin and an approximate English sound below it; use the tone label as a guide. Click each speaker and repeat the Chinese aloud.</p>
                   <div className="vocab-progress"><span>{vocabulary.filter((word) => playedAudio.includes(word.id)).length} of {vocabulary.length} phrases heard</span><div><i style={{ width: `${(vocabulary.filter((word) => playedAudio.includes(word.id)).length / vocabulary.length) * 100}%` }} /></div></div>
                   <div className="vocab-list">
                     {vocabulary.map((word, index) => (

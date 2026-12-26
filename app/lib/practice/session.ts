@@ -1,7 +1,7 @@
 // Builds the day's practice session from the learner's card states. Pure and deterministic:
 // the same inputs on the same date give the same session, so a reload can resume it.
 
-import { chunkCards, dialogues, speakPrompts, toneItems, type Tone, type ToneItem } from "./deck";
+import { chunkCardById, chunkCards, dialogues, speakPrompts, toneItems, type Tone, type ToneItem } from "./deck";
 import type { CardState } from "./srs";
 import { isDue, recentAccuracy } from "./srs";
 
@@ -82,9 +82,10 @@ export function newCardCount(accuracy: number | null, dueCount: number, options 
   return count;
 }
 
+/** Due cards, oldest first. Skips saved cards whose phrase is no longer in the deck: they cannot be shown. */
 export function dueChunkIds(cards: Record<string, CardState>, now: number) {
   return Object.values(cards)
-    .filter((state) => isDue(state, now))
+    .filter((state) => chunkCardById[state.cardId] && isDue(state, now))
     .sort((left, right) => left.dueAt - right.dueAt)
     .map((state) => state.cardId);
 }

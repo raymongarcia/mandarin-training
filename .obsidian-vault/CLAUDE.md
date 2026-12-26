@@ -2,7 +2,7 @@
 
 ## Project
 
-"Mandarin for Work": a Next.js web course that teaches practical Standard Mandarin (simplified characters + Hanyu Pinyin), deployed on Vercel at `https://mandarin-training.vercel.app`. Learners pick a path (kids, casual or business), work through guided lessons of phrases with Pinyin, English meaning, audio, a speaking activity and a comprehension check, and track progress (completed lessons, study time, streaks, weekly activity). Progress is saved in the browser and, after a Supabase magic-link sign-in, synced to Supabase under Row Level Security. The core business course has 46 lessons; current work adds HSK-aligned vocabulary to the lessons.
+"Mandarin for Work": a Next.js web course that teaches practical Standard Mandarin (simplified characters + Hanyu Pinyin), deployed on Vercel at `https://mandarin-training.vercel.app`. Learners pick a path (kids, casual or HSK; the HSK path is stored as `business`), work through guided lessons of phrases with Pinyin, English meaning, audio, a speaking activity and a comprehension check, and track progress (completed lessons, study time, streaks, weekly activity). Progress is saved in the browser and, after a Supabase magic-link sign-in, synced to Supabase under Row Level Security. The main course has 50 lessons that follow HSK Standard Course 1 to 3 (ADR 0003).
 
 ## Tech Stack
 
@@ -20,30 +20,29 @@
 
 Update this section every time you return after a break. Thirty seconds here saves five minutes of re-orientation.
 
-Last updated: 2026-12-12 (Daily Practice added, not yet committed)
+Last updated: 2026-12-26 (main course rebuilt on HSK Standard Course 1–3, not yet committed)
 
 ### Built
 
 - Course dashboard and lesson player (`app/page.tsx`, `LessonPlayer`, `CourseLessonPlayer`)
 - First lesson with Mandarin audio, tones, Pinyin and syllable pronunciation practice
-- 46-lesson course in units (`app/lib/courseLessons.ts`)
+- 50-lesson HSK course in six units (`app/lib/courseLessons.ts`, ADR 0003): each lesson has the textbook lesson's new words plus three phrases built from words taught so far
 - Supabase progress sync with email magic-link sign-in; local-first progress in `localStorage` (`useLearningProgress`)
 - Lesson completion unlocks the next lesson
 - Dashboard metrics from Supabase: study time, streaks, completed lessons, practiced phrases, weekly activity (`/api/dashboard`)
 - Word of the day (`WordOfTheDay.tsx`)
-- Personalized learner paths: kids, casual, business (`app/lib/learnerPaths.ts`)
+- Personalized learner paths: kids, casual, HSK (`business`) (`app/lib/learnerPaths.ts`)
 - Voice playback button on each phrase card (`/api/pronunciation`)
-- HSK vocabulary updates to lessons (latest commit, 461d8d4)
 - **Daily Practice** (spec `specs/daily-practice.md`, ADR 0002): a ~25 min daily speaking session opened from the Practice tab or the Overview card. Tone drill, spaced-repetition review, new phrases with shadowing, dialogue shadowing, speak-out. Browser speech recognition checks speaking. Local-first, synced to `practice_cards` when signed in. Code in `app/lib/practice/` and `app/components/practice/`.
-- Vitest with 43 unit tests (scheduler, session builder, speech comparison, storage merge).
+- Vitest with 51 unit tests (scheduler, session builder, speech comparison, storage merge, HSK course content).
 
 ### In progress
 
-- HSK vocabulary alignment across lessons (some lesson 1 and lesson 2 phrases are currently duplicates)
+- Nothing. Possible next step: the kids and casual paths still say "HSK words" but are not HSK-aligned.
 
 ### Broken / Blocked
 
-- `npm run build` and `next dev` stop at the end with a Next.js message that the installed Next.js version has a known security vulnerability. Compilation itself succeeds. Decide whether to upgrade Next.js.
+- `npm run build` and `next dev` stop at the end with a Next.js message that the installed Next.js version has a known security vulnerability. Running the build a second time completes it, and `next start` then works. Decide whether to upgrade Next.js.
 
 ### Not yet implemented or verified
 
@@ -59,6 +58,7 @@ These are settled. Do not reopen them without a good reason. ADRs live in `.obsi
 - Progress is local-first (browser) and syncs to Supabase when signed in; completing a lesson must not depend on network or sign-in (from README; no ADR yet).
 - All API routes require the learner's Supabase access token and rely on RLS; only the publishable key is used client-side (from README; no ADR yet).
 - Daily Practice: SM-2 scheduler in-app, free browser speech recognition, local-first card storage with a Supabase table where the newest change wins (ADR 0002).
+- The main course follows HSK Standard Course 1 to 3, one lesson per textbook lesson, with new lesson IDs (ADR 0003).
 
 ## File Map
 
@@ -84,8 +84,8 @@ mandarin-training/
 │   └── lib/
 │       ├── practice/             # srs, deck, session, compareSpeech, practiceStore (pure, tested);
 │       │                         # speech, recorder, playMandarin (browser); usePracticeState (sync hook)
-│       ├── courseLessons.ts      # Lesson data (phrases: hanzi, pinyin, meaning) and units
-│       ├── learnerPaths.ts       # kids / casual / business paths and catalogs
+│       ├── courseLessons.ts      # HSK 1–3 lesson data (words and phrases: hanzi, pinyin, meaning) and units
+│       ├── learnerPaths.ts       # kids / casual / HSK (business) paths and catalogs
 │       ├── useLearningProgress.ts# Local + Supabase progress hook
 │       ├── authenticatedSupabase.ts # Per-request Supabase client from bearer token
 │       └── database.types.ts     # Supabase table types

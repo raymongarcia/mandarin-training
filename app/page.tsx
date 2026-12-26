@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import LessonPlayer from "./components/LessonPlayer";
 import CourseLessonPlayer from "./components/CourseLessonPlayer";
+import { FIRST_LESSON_ID } from "./lib/courseLessons";
 import WordOfTheDay from "./components/WordOfTheDay";
 import AccountDialog from "./components/AccountDialog";
 import DailyPractice from "./components/practice/DailyPractice";
@@ -18,7 +19,6 @@ import {
 } from "./lib/learnerPaths";
 import { useLearningProgress } from "./lib/useLearningProgress";
 
-const FIRST_LESSON_ID = "unit-01-lesson-01";
 const LEARNER_PATH_STORAGE_KEY = "mandarin-training:learner-path";
 const LOCAL_ACTIVITY_DATES_KEY = "mandarin-training:activity-dates";
 
@@ -209,7 +209,7 @@ export default function Home() {
     }
 
     const hasLegacyBusinessProgress = progress.lessonPath === "business"
-      || progress.completedLessons.some((lessonId) => /^unit-\d+-lesson-\d+$/.test(lessonId));
+      || progress.completedLessons.some((lessonId) => /^(unit|hsk)-\d+-lesson-\d+$/.test(lessonId));
     if (!hasLegacyBusinessProgress) return;
     setSelectedPath("business");
     try {

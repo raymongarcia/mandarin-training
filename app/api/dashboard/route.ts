@@ -24,7 +24,7 @@ function readProgressCounts(value: Json | null) {
     : null;
   const playedAudio = Array.isArray(lesson?.playedAudio) ? lesson.playedAudio : [];
   const phrasesPracticed = completedLessonIds.includes("unit-01-lesson-01")
-    ? 4
+    ? 7
     : new Set(playedAudio.filter((id) => typeof id === "string" && id.startsWith("word-"))).size;
 
   return { phrasesPracticed, completedLessons, completedGoals };

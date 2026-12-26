@@ -56,12 +56,12 @@ export const learnerPathOptions: {
   },
   {
     id: "business",
-    title: "Business learner",
-    description: "Professional Mandarin for workplace and client conversations.",
-    courseTitle: "Business Mandarin",
-    courseHeading: "From hello to let’s work together.",
-    courseNote: "A practical path from zero to everyday business communication. Progress at your own pace—fluency takes time, and every lesson counts.",
-    welcomeCopy: "Build real-world confidence for the conversations that matter at work.",
+    title: "HSK learner",
+    description: "Step-by-step Mandarin in the order of the HSK 1, 2 and 3 textbooks.",
+    courseTitle: "HSK Mandarin",
+    courseHeading: "From your first words to HSK 3.",
+    courseNote: "50 lessons that follow the HSK Standard Course, books 1 to 3. Progress at your own pace—fluency takes time, and every lesson counts.",
+    welcomeCopy: "Learn the HSK words lesson by lesson, and use them in real sentences right away.",
     weeklyTarget: "7–10 hours",
     weeklyGoalSeconds: 10 * 60 * 60,
     duration: "15 min",
@@ -70,7 +70,7 @@ export const learnerPathOptions: {
       { title: "Say hello & introduce yourself", time: "20 min" },
       { title: "Practice & review aloud", time: "20 min" },
     ],
-    icon: "商",
+    icon: "学",
   },
 ];
 
