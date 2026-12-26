@@ -57,6 +57,11 @@ describe("buildSession", () => {
     expect(plan.reviewIds).not.toEqual(chunkCards.slice(0, 20).map((card) => card.id));
   });
 
+  it("ignores saved cards whose phrase has left the course", () => {
+    const cards = { "course:您贵公司": reviewedCard("course:您贵公司", NOW - 2000), "c-001": reviewedCard("c-001", NOW - 1000) };
+    expect(buildSession({ cards, toneStats: {}, now: NOW, date: DATE }).reviewIds).toEqual(["c-001"]);
+  });
+
   it("is deterministic for the same date", () => {
     const cards = { "c-001": reviewedCard("c-001", NOW - 1000), "c-002": reviewedCard("c-002", NOW - 1000) };
     expect(buildSession({ cards, toneStats: {}, now: NOW, date: DATE }))

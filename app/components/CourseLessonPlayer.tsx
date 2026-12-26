@@ -41,6 +41,7 @@ export default function CourseLessonPlayer({
   const [completionError, setCompletionError] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lastStudyReport = useRef(Date.now());
+  const wordsToMemorize = lesson.words ?? lesson.phrases;
 
   const questions = lesson.phrases.map((phrase, questionIndex) => {
     const choices = lesson.phrases.map((choice, phraseIndex) => ({
@@ -211,7 +212,7 @@ export default function CourseLessonPlayer({
                   <h1 id="course-lesson-title">{lesson.title}</h1>
                   <p className="stage-intro">{lesson.focus} {isKidsCourse ? "Start with the HSK words below, then say them together with a grown-up." : "Memorize these HSK-aligned words first. Repeat the sound, meaning, and tone pattern before moving into conversation practice."}</p>
                   <div className="dialogue-list" style={{ display: "grid", gap: "0.85rem" }}>
-                    {lesson.phrases.map((phrase, index) => {
+                    {wordsToMemorize.map((phrase, index) => {
                       const audioId = `${phrase.hanzi}-${index}`;
                       const isPlaying = playingAudio === audioId;
                       const isHeard = playedAudio.includes(audioId);
@@ -247,7 +248,7 @@ export default function CourseLessonPlayer({
               {activeSection === 1 && (
                 <section aria-labelledby="course-lesson-title">
                   <h1 id="course-lesson-title">{isKidsCourse ? "Let’s say them together!" : "Put the phrases into practice."}</h1>
-                  <p className="stage-intro">{lesson.focus} {isKidsCourse ? "Take turns saying each phrase and point to something it reminds you of." : `Try each phrase in an ${lesson.audience === "business" ? "everyday work" : "everyday"} conversation.`}</p>
+                  <p className="stage-intro">{lesson.focus} {isKidsCourse ? "Take turns saying each phrase and point to something it reminds you of." : "Try each phrase in an everyday conversation."}</p>
                   <div className="dialogue-list">
                     {lesson.phrases.map((phrase, index) => {
                       const audioId = `${phrase.hanzi}-${index}`;

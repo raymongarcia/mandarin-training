@@ -6,12 +6,12 @@ A practical Mandarin course for communicating with Chinese clients, suppliers, b
 
 - Standard Mandarin (Putonghua)
 - Simplified Chinese characters and Hanyu Pinyin
-- Learn one practical lesson at a time, from beginner foundations to workplace conversations
+- Learn one practical lesson at a time, from first words to HSK 3
 - Aim for 1–2 hours of study a day, or approximately 7–10 hours per week
 
 Study-time recommendations are targets, not guaranteed fluency milestones. Build skills steadily and at your own pace.
 
-The 46-lesson course covers introductions, everyday work talk, meetings, client relationships, supplier negotiations, and review scenarios. Each guided lesson teaches practical Mandarin phrases with Pinyin and English meanings, a short speaking activity, and a comprehension check. The first lesson also includes Mandarin audio, tones, and expanded pronunciation practice.
+The main course has 50 lessons that follow the lesson order of the HSK Standard Course textbooks 1, 2 and 3 (15 + 15 + 20 lessons, the HSK 2.0 syllabus). Each guided lesson teaches that textbook lesson's new words with Pinyin and English meanings, then practices them in three original phrases with a short speaking activity and a comprehension check. The phrases use only words taught so far. Separate shorter paths cover kids and casual learners. The first lesson also includes Mandarin audio, tones, and expanded pronunciation practice.
 
 ## Daily Practice
 
